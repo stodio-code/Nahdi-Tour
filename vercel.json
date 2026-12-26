@@ -3,7 +3,7 @@
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.nahditour.com" }],
-      "destination": "https://nahditour.com/:path*",
+      "destination": "https://nahditour.com/$1",
       "permanent": true
     }
   ]
