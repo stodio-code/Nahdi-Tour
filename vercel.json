@@ -1,7 +1,7 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.nahditour.com" }],
       "destination": "https://nahditour.com/$1",
       "permanent": true
