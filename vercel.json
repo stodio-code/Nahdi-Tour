@@ -2,8 +2,103 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.nahditour.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nahditour.com"
+        }
+      ],
       "destination": "https://nahditour.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/umrah-agustus-2025",
+      "destination": "/Layanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/umrah-agustus-2025/",
+      "destination": "/Layanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/badal-haji-umroh",
+      "destination": "/Layanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/badal-haji-umroh/",
+      "destination": "/Layanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/semua-paket",
+      "destination": "/Layanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/semua-paket/",
+      "destination": "/Layanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/paket",
+      "destination": "/Layanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/paket/",
+      "destination": "/Layanan.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-2",
+      "destination": "/Artikel.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-2/",
+      "destination": "/Artikel.html",
+      "permanent": true
+    },
+    {
+      "source": "/tentang-kami",
+      "destination": "/Tentang%20Kami.html",
+      "permanent": true
+    },
+    {
+      "source": "/tentang-kami/",
+      "destination": "/Tentang%20Kami.html",
+      "permanent": true
+    },
+    {
+      "source": "/tentang-kami-2",
+      "destination": "/Tentang%20Kami.html",
+      "permanent": true
+    },
+    {
+      "source": "/tentang-kami-2/",
+      "destination": "/Tentang%20Kami.html",
+      "permanent": true
+    },
+    {
+      "source": "/galeri-2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/galeri-2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/perbedaan-haji-khusus-dan-haji-furoda",
+      "destination": "/haji-khusus-reality-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/perbedaan-haji-khusus-dan-haji-furoda/",
+      "destination": "/haji-khusus-reality-checker/",
       "permanent": true
     }
   ]
