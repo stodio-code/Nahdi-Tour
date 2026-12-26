@@ -27,3 +27,4 @@ Berlaku untuk artikel biasa (`nama-artikel.html` di root) maupun artikel + simul
 - Halaman tool: `tool_start`, `tool_complete`, `wa_click` (parameter `tool_name`). Klik di kotak penulis (`.nt-author`) sengaja tidak dihitung sebagai `tool_start`.
 - Halaman Layanan (`layanan-cards.js`): `wa_click`, `partner_click`.
 - Semua artikel (`share-card.js`): `share_open`, `share` (parameter `method`).
+- Beranda dan artikel biasa (`wa-track.js`): `wa_click` (parameter `page_name`, `link_location`). Artikel biasa baru yang punya tautan WhatsApp perlu `<script src="wa-track.js" defer></script>`.
