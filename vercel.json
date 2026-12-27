@@ -1,4 +1,15 @@
 {
+  "headers": [
+    {
+      "source": "/Artikel(.+)Detail.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/(.*)",
