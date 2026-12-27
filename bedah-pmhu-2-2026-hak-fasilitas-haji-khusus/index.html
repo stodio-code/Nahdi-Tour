@@ -568,7 +568,7 @@ legend {
     function onInteract(e) {
       if (started || !e.isTrusted) return;
       var t = e.target;
-      if (!t || !t.closest || !t.closest('main') || t.closest('.nt-author')) return; /* tombol Bagikan bukan interaksi tool */
+      if (!t || !t.closest || !t.closest('main') || t.closest('.nt-author, .byline')) return; /* tombol Bagikan bukan interaksi tool */
       if (!t.closest('button, input, select, textarea, [role="tab"], [role="button"]')) return;
       started = true; send('tool_start'); maybeComplete();
     }
@@ -593,6 +593,7 @@ legend {
     });
   })();
 </script>
+<link rel="stylesheet" href="../artikel-seragam.css">
 </head>
 <body>
 
@@ -631,7 +632,11 @@ legend {
 
     <p class="lead-news">Pemerintah resmi memperketat standar layanan minimal Penyelenggara Ibadah Haji Khusus (PIHK) melalui Peraturan Menteri Haji dan Umrah (PMHU) Nomor 2 Tahun 2026. Calon jamaah kini memiliki dasar hukum yang jelas untuk menuntut standar jarak hotel maksimal, fasilitas perkemahan Masyair, hingga batas masa tinggal, agar tidak dirugikan oleh janji brosur travel.</p>
 
-    <div class="meta">
+    <div class="byline">
+      <img src="../assets/avatar-nahdi-tour.png" alt="" width="44" height="44">
+      <div>
+        <div class="byline-name">Nahdi Tour</div>
+        <div class="meta byline-meta">
       <span>Haji Khusus</span>
       <span class="sep" aria-hidden="true">|</span>
       <time datetime="2026-11-18">18 November 2026</time>
@@ -645,6 +650,9 @@ legend {
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         Termasuk audit brosur
       </span>
+    </div>
+      </div>
+      <button class="byline-share" id="shareTop" type="button" aria-label="Bagikan artikel ini" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></button>
     </div>
 
     <figure class="hero-figure">
@@ -921,5 +929,6 @@ legend {
 </script>
 
 <script src="../share-card.js" defer></script>
+<script src="../artikel-bagikan.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,133 @@
+/* Nahdi Tour: lapisan gaya baca untuk artikel yang punya gaya sendiri di <head>.
+   Dimuat setelah <style> halaman. Tampilannya mengikuti artikel-baca.css.
+   Aturan teks sengaja memakai ">" supaya isi simulator tidak ikut berubah. */
+html{scroll-padding-top:88px}
+body{font-size:18px}
+.byline{display:flex;align-items:center;gap:12px;margin-top:28px}
+.byline>img{width:44px;height:44px;border-radius:50%;flex:none;margin:0}
+.byline-name{font:600 15px/1.4 Inter,system-ui,sans-serif;color:#111341}
+.byline-share{margin-left:auto;flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:#4E575D;cursor:pointer}
+.byline-share:hover{background:#F1F5F9;color:#111341}
+.byline-share[hidden]{display:none}
+main .byline .byline-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:0;font-size:14px;line-height:1.5;color:#6A737A}
+main .byline .byline-meta *{color:inherit;font-weight:400}
+main .byline .byline-meta svg{display:none}
+
+/* ===== Artikel dengan simulator: main > .hero lalu article.article ===== */
+main .hero{padding:32px 0 0;background:#fff}
+main .hero .wrap-narrow,main .article>.wrap-narrow,main .intro .wrap-narrow,main .field-data .wrap-narrow{max-width:720px}
+main .hero .breadcrumb{margin-bottom:24px;color:#6A737A}
+main .hero .breadcrumb a{color:inherit}
+main .hero .badge{display:block;padding:0;border-radius:0;background:none;color:#394198;font-size:15px;line-height:1.5;font-weight:600;letter-spacing:0;text-transform:none}
+main .hero .badge .dot{display:none}
+main .hero h1{font-size:clamp(29px,5vw,44px);line-height:1.18;margin-top:10px;text-wrap:balance}
+main .hero .lead p,main .hero .lead-news{font-size:clamp(18px,2.4vw,21px);line-height:1.6;font-weight:400;color:#4E575D;margin-top:18px}
+main .hero .lead p:last-child{color:#4E575D;font-weight:400}
+main .hero .hero-figure{margin-top:32px}
+main .hero .hero-figure img{border:0;border-radius:8px}
+@media (min-width:1060px){main .hero .hero-figure{margin-left:-140px;margin-right:-140px}}
+main .hero figcaption{font-size:14px;line-height:1.55;color:#6A737A;max-width:680px;margin-left:auto;margin-right:auto}
+main .hero figcaption .credit{font-size:13px;color:#6A737A}
+
+main .answer-box{margin:40px 0 0;padding:0;border:0;border-radius:0;background:none}
+main .answer-box .kicker{font:700 16px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#394198;margin-bottom:8px}
+main .answer-box p{font-size:clamp(19px,2.5vw,22px);line-height:1.6;color:#111341}
+main .takeaways{margin-top:48px;padding:0;border:0;border-radius:0;background:none}
+main .takeaways-head{margin-bottom:16px}
+main .takeaways-head svg{display:none}
+main .takeaways h2{font-size:clamp(24px,3.4vw,30px);line-height:1.28}
+main .takeaways .row,main .glossary>div{padding:14px 0;border:0;border-bottom:1px solid #E5E7EB;border-radius:0;background:none}
+main .takeaways .row:first-child,main .glossary>div:first-child{border-top:1px solid #E5E7EB}
+main .takeaways dt,main .glossary dt{font:600 17px/1.6 Inter,system-ui,sans-serif;letter-spacing:0;color:#111341}
+main .takeaways dd,main .glossary dd{font-size:17px;line-height:1.65;color:#4E575D}
+main .takeaways-src{font-size:15px;color:#6A737A}
+main .ref,main .takeaways dd .ref{font-size:12px;font-weight:400;color:#6A737A}
+
+main .article{padding:24px 0 48px}
+main .article>.wrap-narrow>p,main .article>.wrap-narrow>ul>li,main .article>.wrap-narrow>ol:not(.sources):not(.signs)>li,main .intro .wrap-narrow>p,main .faq .ans p,main .faq details>p{font-size:18px;line-height:1.75;color:#1B2328}
+main .article>.wrap-narrow>p,main .intro .wrap-narrow>p{margin-bottom:1.45em}
+main .article>.wrap-narrow>h2{display:block;font-size:clamp(24px,3.4vw,30px);line-height:1.28;margin:2em 0 .6em;text-wrap:balance}
+main .article>.wrap-narrow>h2 .num{display:none}
+main .article>.wrap-narrow>h3{font-size:20px;line-height:1.4;margin:1.7em 0 .35em;color:#111341}
+main .article>.wrap-narrow>p a:not(.btn),main .faq a{text-decoration-color:currentColor;text-decoration-thickness:1px}
+
+main .faq{display:block;border-top:1px solid #E5E7EB}
+main .faq details,main .faq details[open]{border:0;border-bottom:1px solid #E5E7EB;border-radius:0;box-shadow:none;background:none}
+main .faq summary{padding:18px 0;align-items:center;font:600 18px/1.45 Inter,system-ui,sans-serif;letter-spacing:0;color:#111341}
+main .faq summary .chev{margin:0;color:#6A737A}
+main .faq .ans{padding:0 0 20px}
+main .faq .ans p{color:#4E575D}
+
+main .table-wrap{border:0;border-radius:0}
+main .cmp{font-size:16px}
+main .cmp th,main .cmp td{padding:14px 16px 14px 0;border-bottom:1px solid #E5E7EB}
+main .cmp thead th{background:none;color:#4E575D;font:600 14px/1.45 Inter,system-ui,sans-serif}
+main .cmp tbody th{background:none;font-weight:600;color:#111341}
+main .cmp caption{padding-left:0;font-size:14px}
+main .article>.wrap-narrow>.table-note{margin:-8px 0 28px!important;font-size:15px!important;color:#6A737A!important}
+main .signs{gap:0}
+main .signs li,main .signs.ok li,main .signs.danger li{padding:14px 0 14px 44px;border:0;border-radius:0;background:none;font-size:18px;line-height:1.7;color:#1B2328}
+main .signs li::before{left:0;top:16px}
+main .note-box,main .fd-read,main .article .callout,main .article .insight{background:#F6F8FA;border:0;border-radius:12px;color:#363E44}
+main .note-box{padding:18px 20px;font-size:16px}
+main .fd-title{font-size:clamp(24px,3.4vw,30px)}
+main .fd-intro{font-size:18px;color:#1B2328}
+main .sources{font-size:15px;color:#4E575D;overflow-wrap:anywhere}
+
+main .sim,main .audit,main .controls,main .pillar{box-shadow:none}
+main .verdict:not(.danger):not(.warn),main .cta-final,main .cta-wrap{background-image:none}
+main .verdict:not(.danger):not(.warn),main .cta-final{background-color:#111341}
+main .cta-final{margin:56px 0;padding:32px 28px}
+main .cta-final .kicker{display:none}
+main .cta-final h2{margin-top:0;font-size:24px}
+main .cta-final p{font-size:17px;line-height:1.65;color:#DBE8FF}
+main .cta-final .btn-gold{width:auto;background:#fff;color:#111341;font:600 16px/1.4 Inter,system-ui,sans-serif}
+main .cta-final .btn-gold:hover{background:#EBF4FF;transform:none}
+
+/* ===== Artikel biasa: main > article > .artikel-body ===== */
+main>article:has(>.artikel-body){max-width:760px;padding-left:20px;padding-right:20px}
+main>article>nav[aria-label="Breadcrumb"],main>article>nav[aria-label="Breadcrumb"] *{color:#6A737A;font-weight:400}
+main>article>span.rounded-full{display:block;margin-top:24px;padding:0;background:none;box-shadow:none;color:#394198;font-size:15px;line-height:1.5;font-weight:600;letter-spacing:0;text-transform:none}
+main>article>span.rounded-full>span{display:none}
+main>article:has(>.artikel-body)>header{margin-top:10px}
+main>article>header h1#artTitle{font-size:clamp(29px,5vw,44px)!important;line-height:1.18;text-wrap:balance}
+main>article>figure{margin-top:32px}
+main>article>figure img{border-radius:8px}
+main>article>figure figcaption{font-size:14px;color:#6A737A}
+@media (min-width:1060px){main>article:has(>.artikel-body)>figure{margin-left:-120px;margin-right:-120px}}
+main .artikel-body>p,main .artikel-body>ul,main .artikel-body>ol{font-size:18px;line-height:1.75;color:#1B2328}
+main .artikel-body>p{margin-bottom:1.45em}
+main .artikel-body>ul li,main .artikel-body>ol li{margin-bottom:.65em}
+main .artikel-body>h2{font-size:clamp(24px,3.4vw,30px);line-height:1.28;font-weight:800;margin:2em 0 .6em;text-wrap:balance}
+main .artikel-body>h2 .no{display:none}
+main .artikel-body>h3{font-size:20px;line-height:1.4;color:#111341;margin:1.7em 0 .35em}
+main .artikel-body>p a,main .artikel-body>ul a{text-decoration-color:currentColor;text-decoration-thickness:1px}
+main .artikel-body>figure img{border-radius:8px}
+main .artikel-body>figure figcaption{font-size:14px}
+main .artikel-body>blockquote{font-size:21px;line-height:1.55;border-left-color:#111341;color:#111341}
+main .artikel-body .tbl-wrap{border:0;border-radius:0}
+main .artikel-body .tbl-wrap table{font-size:16px;line-height:1.5}
+main .artikel-body .tbl-wrap table :is(th,td){padding:14px 16px 14px 0;border-bottom:1px solid #E5E7EB}
+main .artikel-body .tbl-wrap table thead th{background:none;color:#4E575D;font:600 14px/1.45 Inter,system-ui,sans-serif;letter-spacing:0}
+main .artikel-body .tbl-wrap table tbody tr:nth-child(even) td{background:none}
+main .artikel-body .tbl-wrap table tfoot td{background:none;border-top:2px solid #111341}
+main .artikel-body .callout{padding:20px 22px;background:#F6F8FA;border:0;border-radius:12px;color:#363E44;font-size:17px;line-height:1.7}
+main .artikel-body .callout strong{color:#111341}
+main .artikel-body .callout .callout-title{color:#111341;font-size:17px;text-transform:none}
+main>section[data-screen-label="Artikel Lainnya"] h2,section[data-screen-label="Artikel Lainnya"] h2{font-size:clamp(24px,3.4vw,30px)!important}
+main>article>header>p{font-size:clamp(18px,2.4vw,21px)!important;line-height:1.6!important;color:#4E575D;margin-top:18px}
+main .article>.wrap-narrow>:is(p,ul,ol:not(.signs)) strong,main .artikel-body>:is(p,ul,ol) strong,main .faq .ans strong,main .intro strong{color:#111341}
+main .article blockquote{border-left-color:#111341;color:#111341}
+/* Alat interaktif boleh lebih lebar dari kolom teks supaya angkanya tidak terpotong. */
+@media (min-width:1060px){
+main .article>.wrap-narrow>:is(.sim,.audit,.compare),main .artikel-body>:is(.simulator,.ratio-grid,.cta-simulator,#costCards){margin-left:-110px;margin-right:-110px}
+}
+main .cost-card .cost-value,main .col-total .v{white-space:nowrap}
+@media (max-width:480px){
+main .season-toggle{display:flex;width:100%}
+main .season-toggle button{flex:1 1 auto;padding:9px 10px;font-size:14px;line-height:1.3;white-space:normal}
+}
+@media (max-width:480px){
+main .byline .byline-meta{gap:0 10px;font-size:13px}
+main .byline .byline-meta>:is(.sep,.text-slate300){display:none}
+}

@@ -510,7 +510,7 @@ legend {
     function onInteract(e) {
       if (started || !e.isTrusted) return;
       var t = e.target;
-      if (!t || !t.closest || !t.closest('main') || t.closest('.nt-author')) return; /* tombol Bagikan bukan interaksi tool */
+      if (!t || !t.closest || !t.closest('main') || t.closest('.nt-author, .byline')) return; /* tombol Bagikan bukan interaksi tool */
       if (!t.closest('button, input, select, textarea, [role="tab"], [role="button"]')) return;
       started = true; send('tool_start'); maybeComplete();
     }
@@ -535,6 +535,7 @@ legend {
     });
   })();
 </script>
+<link rel="stylesheet" href="../artikel-seragam.css">
 </head>
 <body>
 
@@ -577,7 +578,11 @@ legend {
       <p>Gunakan simulator realita lapangan di bawah ini untuk memproyeksikan beban jalan kaki harian, batas waktu berangkat ke masjid, dan biaya tak terduga berdasarkan lokasi hotel serta profil fisik keluarga Anda.</p>
     </div>
 
-    <div class="meta">
+    <div class="byline">
+      <img src="../assets/avatar-nahdi-tour.png" alt="" width="44" height="44">
+      <div>
+        <div class="byline-name">Nahdi Tour</div>
+        <div class="meta byline-meta">
       <span>Umrah Ramadhan</span>
       <span class="sep" aria-hidden="true">|</span>
       <time datetime="2026-10-29">29 Oktober 2026</time>
@@ -588,6 +593,9 @@ legend {
       </span>
       <span class="sep" aria-hidden="true">|</span>
       <a href="#sumber-data" style="color:inherit">Data resmi otoritas Arab Saudi</a>
+    </div>
+      </div>
+      <button class="byline-share" id="shareTop" type="button" aria-label="Bagikan artikel ini" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></button>
     </div>
 
     <figure class="hero-figure">
@@ -1248,5 +1256,6 @@ legend {
 </script>
 
 <script src="../share-card.js" defer></script>
+<script src="../artikel-bagikan.js" defer></script>
 </body>
 </html>
