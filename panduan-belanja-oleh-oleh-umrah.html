@@ -379,6 +379,7 @@
   .skel-img { width:100%; aspect-ratio:16/11; border-radius:0; }
   @media (prefers-reduced-motion: reduce) { .skel::after { animation:none; } }
 </style>
+<link rel="stylesheet" href="artikel-seragam.css">
 </head>
 <body class="bg-white text-ink">
 
@@ -473,7 +474,11 @@
   <header class="mt-4">
     <h1 id="artTitle" class="font-display font-extrabold leading-[1.15] text-pretty text-primary-900" style="font-size:34pt;">Panduan Cerdas Belanja Oleh-Oleh Umrah: Berapa Realistis Anggaran Riyal Tanpa Kena Denda Overweight Koper?</h1>
     <p class="mt-4 text-slate600" style="font-size:14.5pt;line-height:1.7;">Hitung anggaran riyal, konversi rupiah, dan beban koper Anda sebelum membeli — bukan setelah antre di konter check-in.</p>
-    <div class="mt-4 flex flex-wrap items-center gap-2.5 text-sm text-slate500">
+    <div class="byline">
+      <img src="assets/avatar-nahdi-tour.png" alt="" width="44" height="44">
+      <div>
+        <div class="byline-name">Nahdi Tour</div>
+        <div class="byline-meta">
       <span id="artKat" class="font-medium text-slate600">Tips</span>
       <span class="text-slate300">|</span>
       <time id="artTgl" datetime="2026-09-02">2 September 2026</time>
@@ -482,6 +487,9 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
         5 menit baca
       </span>
+    </div>
+      </div>
+      <button class="byline-share" id="shareTop" type="button" aria-label="Bagikan artikel ini" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></button>
     </div>
   </header>
 
@@ -1039,6 +1047,7 @@
 </script>
 
 <script src="share-card.js" defer></script>
+<script src="artikel-bagikan.js" defer></script>
 <script src="wa-track.js" defer></script>
 </body>
 </html>

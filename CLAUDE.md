@@ -8,6 +8,7 @@ Berlaku untuk artikel biasa (`nama-artikel.html` di root) maupun artikel + simul
 
 1. **Mulai dari template.** Untuk artikel biasa, salin `Artikel Detail.html` atau artikel yang sudah ada. Pertahankan struktur `main > article > .artikel-body`.
    Untuk artikel + simulator, ikuti struktur halaman tool yang ada: `main > section.hero` (badge, `<h1>`, `.meta` berisi "N menit baca", `figure.hero-figure img`) lalu `article.article > .wrap-narrow`.
+   **Desain baca:** latar putih tanpa gradasi, satu kolom teks. Artikel baru tanpa simulator: salin `umrah-ramadhan-2027-hitung-mundur/index.html` (memakai `artikel-baca.css`). Artikel yang punya `<style>` sendiri memuat `artikel-seragam.css` tepat sebelum `</head>`, memakai blok `.byline`, dan memuat `artikel-bagikan.js` setelah `share-card.js`.
 2. **Google Analytics** `G-GX1CGTPR4T` ada di `<head>`.
 3. **Tombol Bagikan.** Tambahkan tepat sebelum `</body>`:
    - artikel di root: `<script src="share-card.js" defer></script>`
@@ -24,7 +25,7 @@ Berlaku untuk artikel biasa (`nama-artikel.html` di root) maupun artikel + simul
 
 ## Tracking GA4 yang sudah ada
 
-- Halaman tool: `tool_start`, `tool_complete`, `wa_click` (parameter `tool_name`). Klik di kotak penulis (`.nt-author`) sengaja tidak dihitung sebagai `tool_start`.
+- Halaman tool: `tool_start`, `tool_complete`, `wa_click` (parameter `tool_name`). Klik di kotak penulis (`.nt-author`) dan baris penulis (`.byline`) sengaja tidak dihitung sebagai `tool_start`.
 - Halaman Layanan (`layanan-cards.js`): `wa_click`, `partner_click`.
 - Semua artikel (`share-card.js`): `share_open`, `share` (parameter `method`).
 - Beranda dan artikel biasa (`wa-track.js`): `wa_click` (parameter `page_name`, `link_location`). Artikel biasa baru yang punya tautan WhatsApp perlu `<script src="wa-track.js" defer></script>`.
