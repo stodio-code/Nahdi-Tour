@@ -30,7 +30,7 @@ Ditulis 26 Desember 2026. Baca bersama `CLAUDE.md` (checklist artikel). File ini
 1. **Paket Mutiara Sunnah "Umrah Easy Walk Juni 2027" dijual Rp27,5 juta** (`layanan-cards.js`, id `reguler-ms-easywalk`), di bawah acuan Kemenhaj Rp29,6 juta. Artikel Rp29,6 juta sengaja tidak menyebut paket mitra. Langkah: pemilik menanyakan rincian biaya dan status laporan ke Kemenhaj kepada Mutiara Sunnah; bila ada datanya, jadikan studi kasus "murah tapi sah".
 2. **Linear STO-36 butir 4** ("Bagaimana Kami Membantu", foto asli Nahdi) ditahan sampai pemilik mengirim foto. Setelah itu tutup STO-36.
 3. **Data trafik belum terbaca.**
-   - GA4 properti nahditour.com (ID 539482294) memakai Measurement ID `G-GX1CGTPR4T`, sama dengan tag di situs.
+   - **Koreksi 26 Desember:** GA4 yang benar adalah properti "Nahdi Tour" di akun StodioPorject (ID 547361406), `G-GX1CGTPR4T`, menerima data. Properti 539482294 (akun Nahditour) tidak menerima data dalam 48 jam terakhir, jangan dipakai.
    - Lewat Supermetrics semua query kembali kosong. Uji coba Supermetrics berakhir 17 Desember 2026, jadi kemungkinan besar ini batasan akun (Likely, belum pasti).
    - Search Console belum tersambung ke Supermetrics.
    - **Belum dilakukan:** tes Realtime GA4 (buka situs dari HP, lihat apakah kunjungan muncul).
@@ -39,6 +39,13 @@ Ditulis 26 Desember 2026. Baca bersama `CLAUDE.md` (checklist artikel). File ini
    - GA4: Laporan, Interaksi, Peristiwa, 90 hari. Lihat `wa_click`, `partner_click`, `tool_start`, `tool_complete`, `share_open`, `share`.
    - Tujuan: artikel mana yang mendapat klik Google dan klik WhatsApp, kata kunci yang hampir masuk halaman 1, dan baseline artikel KBIHU (19 Desember) serta Rp29,6 juta (25 Desember) untuk dibandingkan akhir Januari 2027.
    - Ajukan juga URL artikel baru dan dua artikel yang diperbarui ke Search Console (Inspeksi URL, Minta pengindeksan).
+
+## 4b. Perkembangan 26 Desember (sesi lokal)
+
+- Isu 3 selesai. GA4 dan Search Console terbaca dari Chrome akun stodio.
+- Tayang: `wa_click` di beranda dan tiga artikel (`wa-track.js`), redirect `www` (`vercel.json`), canonical di empat halaman.
+- Diajukan ke Google: artikel Rp29,6 juta, KBIHU, bedah transparansi biaya, dan cara memilih travel.
+- Sisa: akhir Januari 2027 bandingkan indeks (awal: 6 terindeks, 37 tidak), klik Google (awal: 13 per 3 bulan), dan `wa_click`. Sembilan URL lama yang 404 sudah diarahkan (PR #23, teruji live). Ide artikel: perbedaan haji khusus dan furoda.
 
 ## 5. Pengingat terjadwal (masuk ke sesi cloud, bukan sesi lokal)
 
