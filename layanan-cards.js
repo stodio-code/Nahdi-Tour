@@ -78,7 +78,7 @@
     umi:      { nama: 'Umi Tour & Travel', logo: 'assets/mitra/umi-tour.png',     izin: 'Mitra travel terverifikasi', paketLain: 'https://umi.travel/listings/?ref=4200', paketLainLabel: 'Info Selengkapnya' },
     haramain: { nama: 'HaramainKU',      logo: 'uploads/haramainku-nahditour.jpg',  izin: 'Izin Haji Kemenag No. 308-2002', paketLain: 'https://yap.haramainku.com/' },
     allia:    { nama: 'Allia',           logo: 'assets/mitra/allia.png',            izin: 'Haji & Umrah sesuai Sunnah' },
-    sahabat:  { nama: 'Sahabat Haji',    logo: 'assets/mitra/sahabat-haji.png',     izin: 'Mitra travel terverifikasi' },
+    sahabat:  { nama: 'Sahabat Haji',    logo: 'assets/mitra/sahabat-haji.png',     izin: 'Penyelenggara: PT Dawood Fatimah Alghonna, izin PIHK 16102200192230014' },
     binDawood:{ nama: 'Bin Dawood Tour and Travel', logo: 'assets/mitra/Bin-Dawood-Travel.png',                       izin: 'Mitra travel terverifikasi' },
     dwins:    { nama: 'Dwins Travel',    logo: 'assets/mitra/dwins-travel.png',     izin: 'Mitra travel terverifikasi' },
     pibTravel:{ nama: 'PIB Travel',      logo: 'assets/mitra/pib-travel.webp',      izin: 'Mitra travel terverifikasi' },
@@ -101,7 +101,6 @@
     frombehind1:   'uploads/gambar-badal-haji.jpg',
     frombehind2:   'uploads/gambar-badal-umroh.jpg',
     // Preview brosur (crop bagian atas, rasio 4:3) untuk header kartu Haji Khusus.
-    brosurSahabat:   'assets/card-haji-sahabat.webp',
     brosurBinDawood: 'assets/card-haji-bin-dawood.webp',
     brosurHaramain:  'assets/card-haji-haramainku.webp',
     // Preview brosur (crop bagian atas, rasio 4:3) untuk header kartu Umrah Akhir Tahun.
@@ -121,7 +120,6 @@
 
   // ---- Brosur PDF/JPG mitra (assets/brosur) — kosongkan jika belum tersedia ----
   const BROSUR = {
-    hajiKhususSahabat:    'assets/brosur/haji-khusus-2027-sahabat-haji.pdf',
     hajiKhususBinDawood:  'assets/brosur/haji-khusus-bin-dawood.png',
     hajiKhususHaramain:   'assets/brosur/flyer-haji-khusus-haramainku.jpeg',
     umrahAkhirTahunUhud:    'assets/brosur/umroh-akhir-tahun-uhud.png',
@@ -491,9 +489,9 @@
     ],
     khusus: [
       {
-        id: 'khusus-1', judul: 'Haji Khusus', foto: FOTO.brosurSahabat,
+        id: 'khusus-1', judul: 'Haji Khusus', foto: FOTO.kaabaClock,
         fasilitas: [
-          ['hourglass',  'Masa Tunggu 8-10 Tahun'],
+          ['hourglass',  'Estimasi Berangkat Pendaftar Baru 5-7 Tahun'],
           ['ticket',     'Langsung Dapat No. Porsi'],
           ['wallet',     'Total Biaya Pelunasan Ditetapkan di Tahun Keberangkatan'],
           ['user',       'Pendampingan sejak pindah PIN, manasik, keberangkatan hingga pulang'],
@@ -505,7 +503,7 @@
         ],
         extra: {
           pindahPin: 'Bagi Anda yang telah memiliki nomor porsi Haji Khusus dan berencana pindah travel, kami siap membantu seluruh proses administrasinya hingga selesai.',
-          penalti: 'Biaya penalti pindah PIN hingga <strong>USD 500/jamaah</strong> dari travel sebelumnya kami tanggung.',
+          penalti: 'Biaya penalti pindah PIN hingga <strong>USD 500/jamaah</strong> dari travel sebelumnya kami tanggung. <a href="haji-khusus.html#syarat-pindah-pin" class="underline underline-offset-2 font-semibold">Lihat syaratnya</a>',
           hargaTitle: 'Harga Haji Khusus 2027',
           pembimbingTitle: 'Dibimbing Ustadz Ahlus Sunnah',
           harga: [
@@ -518,7 +516,8 @@
             ['2027', 'Ustadz Abu Haidar As Sundawy'],
           ],
         },
-        mitra: MITRA.sahabat, harga: '$ 4.000', hargaLabel: 'DP per Orang', download: BROSUR.hajiKhususSahabat,
+        mitra: MITRA.sahabat, harga: '$ 4.000', hargaLabel: 'DP per Orang', detail: 'haji-khusus.html',
+        catatan: 'Pendaftar baru: estimasi berangkat <strong>5-7 tahun</strong>.',
       },
       {
         id: 'khusus-2', judul: 'Haji Khusus', foto: FOTO.brosurBinDawood,
@@ -658,6 +657,10 @@
   // Uhud Tour, HaramainKU) tampilkan "Paket lainnya dari travel ini"; selain itu link download
   // brosur (jika file tersedia) atau keterangan "Coming Soon".
   const brosurHTML = (p) => {
+    // Paket yang punya halaman detail sendiri (Haji Khusus Sahabat Haji).
+    if (p.detail) {
+      return '<a href="' + p.detail + '" class="btn-outline inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold">Harga, Syarat & Penyelenggara</a>';
+    }
     if (p.mitra && p.mitra.paketLain) {
       return '<a href="' + p.mitra.paketLain + '" target="_blank" rel="noopener" data-partner="' + p.mitra.nama + '" data-paket-id="' + p.id + '" data-paket="' + p.judul + '" class="btn-outline inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold">' + (p.mitra.paketLainLabel || 'Paket lainnya dari travel ini') + '</a>';
     }
@@ -697,6 +700,7 @@
           <div class="mt-5 pt-5 border-t border-slate200">
             <span class="block text-sm text-slate500">${p.hargaLabel || 'Per Orang Mulai dari'}</span>
             <span class="block font-display font-extrabold text-2xl text-primary-900 whitespace-nowrap">${p.harga}${satuan}</span>
+            ${p.catatan ? `<span class="mt-2 block text-sm text-slate700 leading-snug">${p.catatan}</span>` : ''}
           </div>
         </div>
       </div>
